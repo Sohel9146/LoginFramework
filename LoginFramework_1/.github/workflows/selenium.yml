@@ -1,0 +1,26 @@
+name: Selenium Framework Execution
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  selenium-test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Run Selenium Framework
+        run: mvn clean test -Denv=ci
